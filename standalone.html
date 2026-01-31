@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DisasterSafe - Risk Prediction & Early Warning System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-red-600">DisasterSafe</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-red-600 transition">Home</a>
+                    <a href="#risk-map" class="text-gray-700 hover:text-red-600 transition">Risk Map</a>
+                    <a href="#alerts" class="text-gray-700 hover:text-red-600 transition">Alerts</a>
+                    <a href="#resources" class="text-gray-700 hover:text-red-600 transition">Resource Planner</a>
+                    <a href="#about" class="text-gray-700 hover:text-red-600 transition">About</a>
+                </div>
+                <button class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-r from-red-600 to-orange-600 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                Predict Disasters Before They Displace Lives
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+                Advanced early warning system for floods, droughts, and storms. 
+                Protect your community with real-time risk assessment and resource planning.
+            </p>
+            <a href="#risk-prediction">
+                <button class="bg-white text-red-600 px-8 py-3 rounded-lg font-semibold text-lg hover:bg-gray-100 transition shadow-lg">
+                    Check Risk in Your Area
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- Risk Prediction Section -->
+    <section id="risk-prediction" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Risk Prediction</h2>
+            <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Location
+                        </label>
+                        <input
+                            type="text"
+                            id="locationInput"
+                            placeholder="Enter city or region"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                        />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Disaster Type
+                        </label>
+                        <select
+                            id="disasterType"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                        >
+                            <option>Flood</option>
+                            <option>Drought</option>
+                            <option>Storm</option>
+                        </select>
+                    </div>
+                    <button
+                        onclick="predictRisk()"
+                        class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition"
+                    >
+                        Predict Risk
+                    </button>
+                </div>
+
+                <div id="riskResult" class="mt-6 hidden">
+                    <div class="p-6 bg-white rounded-lg border-2 border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Risk Assessment</h3>
+                            <span id="riskBadge" class="px-4 py-2 rounded-full border-2 font-semibold"></span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div id="riskIndicator" class="h-4 w-4 rounded-full"></div>
+                            <p id="riskExplanation" class="text-gray-700"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alerts & Preparation Tips Section -->
+    <section id="alerts" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Alerts & Preparation Tips</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Flood</h3>
+                        <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-800 border border-red-300">
+                            High
+                        </span>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-sm font-medium text-gray-600 mb-2">Safety Tips:</p>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Move to higher ground immediately</p>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Avoid walking or driving through floodwaters</p>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Listen to emergency broadcasts</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Drought</h3>
+                        <span class="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-100 text-yellow-800 border border-yellow-300">
+                            Medium
+                        </span>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-sm font-medium text-gray-600 mb-2">Safety Tips:</p>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-yellow-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Conserve water usage</p>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-yellow-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Store water supplies</p>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-yellow-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Monitor local water restrictions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-red-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Storm</h3>
+                        <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-800 border border-red-300">
+                            High
+                        </span>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-sm font-medium text-gray-600 mb-2">Safety Tips:</p>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Stay indoors and away from windows</p>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Secure outdoor furniture</p>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-red-500 mt-1">⚠️</span>
+                            <p class="text-gray-700 text-sm">Have emergency kit ready</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Planning Section -->
+    <section id="resources" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Resource Planning</h2>
+            <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Population Number
+                    </label>
+                    <input
+                        type="number"
+                        id="populationInput"
+                        placeholder="Enter population"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                    />
+                </div>
+                <button
+                    onclick="calculateResources()"
+                    class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition"
+                >
+                    Calculate Resources
+                </button>
+
+                <div id="resourceResult" class="mt-6 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-lg border-2 border-blue-200">
+                            <div id="shelters" class="text-3xl font-bold text-blue-600 mb-2"></div>
+                            <div class="text-gray-600">Required Shelters</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border-2 border-green-200">
+                            <div id="foodPackets" class="text-3xl font-bold text-green-600 mb-2"></div>
+                            <div class="text-gray-600">Food Packets</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border-2 border-purple-200">
+                            <div id="medicalKits" class="text-3xl font-bold text-purple-600 mb-2"></div>
+                            <div class="text-gray-600">Medical Kits</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Scenario Simulation Section -->
+    <section id="scenario" class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">AI Scenario Simulation</h2>
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Weather Severity
+                        </label>
+                        <select
+                            id="weatherSeverity"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                        >
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>High</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Economic Condition
+                        </label>
+                        <select
+                            id="economicCondition"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                        >
+                            <option>Stable</option>
+                            <option>Unstable</option>
+                        </select>
+                    </div>
+                </div>
+                <button
+                    onclick="simulateScenario()"
+                    class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition"
+                >
+                    Simulate Scenario
+                </button>
+
+                <div id="scenarioResult" class="mt-6 hidden">
+                    <div class="p-6 bg-blue-50 border-l-4 border-blue-500 rounded-lg">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Predicted Impact:</h3>
+                        <p id="scenarioText" class="text-gray-700"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about" class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-4">DisasterSafe</h3>
+                <p class="text-gray-400 mb-4">
+                    Disaster Risk Prediction & Early Warning System
+                </p>
+                <p class="text-sm text-gray-500">
+                    Hackathon Project | Team: [Your Team Name]
+                </p>
+                <p class="text-sm text-gray-500 mt-2">
+                    Built with HTML + Tailwind CSS
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Risk Prediction Logic
+        function predictRisk() {
+            const location = document.getElementById('locationInput').value.trim();
+            const disasterType = document.getElementById('disasterType').value;
+            
+            if (!location) {
+                alert('Please enter a location');
+                return;
+            }
+
+            // Mock logic: Random risk level based on location hash
+            const locationHash = location.toLowerCase().split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+            const riskLevels = ['Low', 'Medium', 'High'];
+            const riskLevel = riskLevels[locationHash % 3];
+            
+            const explanations = {
+                Flood: {
+                    Low: 'Minimal flood risk. Standard precautions recommended.',
+                    Medium: 'Moderate flood risk. Stay alert and prepare emergency supplies.',
+                    High: 'High flood risk detected. Evacuation may be necessary. Follow local authorities.'
+                },
+                Drought: {
+                    Low: 'Low drought risk. Water conservation still recommended.',
+                    Medium: 'Moderate drought conditions. Implement water-saving measures.',
+                    High: 'Severe drought risk. Water restrictions likely. Prepare for shortages.'
+                },
+                Storm: {
+                    Low: 'Low storm risk. Monitor weather updates.',
+                    Medium: 'Moderate storm risk. Secure outdoor items and stay informed.',
+                    High: 'High storm risk. Seek shelter immediately. Avoid travel.'
+                }
+            };
+
+            const explanation = explanations[disasterType][riskLevel];
+            
+            // Update UI
+            const riskResult = document.getElementById('riskResult');
+            const riskBadge = document.getElementById('riskBadge');
+            const riskIndicator = document.getElementById('riskIndicator');
+            const riskExplanation = document.getElementById('riskExplanation');
+
+            riskBadge.textContent = riskLevel + ' Risk';
+            riskExplanation.textContent = explanation;
+
+            // Set colors based on risk level
+            if (riskLevel === 'High') {
+                riskBadge.className = 'px-4 py-2 rounded-full border-2 font-semibold bg-red-100 text-red-800 border-red-300';
+                riskIndicator.className = 'h-4 w-4 rounded-full bg-red-500';
+            } else if (riskLevel === 'Medium') {
+                riskBadge.className = 'px-4 py-2 rounded-full border-2 font-semibold bg-yellow-100 text-yellow-800 border-yellow-300';
+                riskIndicator.className = 'h-4 w-4 rounded-full bg-yellow-500';
+            } else {
+                riskBadge.className = 'px-4 py-2 rounded-full border-2 font-semibold bg-green-100 text-green-800 border-green-300';
+                riskIndicator.className = 'h-4 w-4 rounded-full bg-green-500';
+            }
+
+            riskResult.classList.remove('hidden');
+        }
+
+        // Resource Planning Logic
+        function calculateResources() {
+            const population = parseInt(document.getElementById('populationInput').value);
+            
+            if (!population || population <= 0) {
+                alert('Please enter a valid population number');
+                return;
+            }
+
+            // Simple calculation logic
+            const shelters = Math.ceil(population / 50); // 50 people per shelter
+            const foodPackets = Math.ceil(population * 3); // 3 meals per person per day
+            const medicalKits = Math.ceil(population / 100); // 1 kit per 100 people
+
+            document.getElementById('shelters').textContent = shelters;
+            document.getElementById('foodPackets').textContent = foodPackets;
+            document.getElementById('medicalKits').textContent = medicalKits;
+            document.getElementById('resourceResult').classList.remove('hidden');
+        }
+
+        // AI Scenario Simulation Logic
+        function simulateScenario() {
+            const weatherSeverity = document.getElementById('weatherSeverity').value;
+            const economicCondition = document.getElementById('economicCondition').value;
+
+            const scenarios = {
+                'Low-Stable': 'Minimal impact expected. Infrastructure remains stable. Low displacement risk.',
+                'Low-Unstable': 'Slight economic strain. Some vulnerable communities may need support.',
+                'Medium-Stable': 'Moderate impact. Temporary displacement possible. Emergency services activated.',
+                'Medium-Unstable': 'Significant strain on resources. Higher displacement risk. Evacuation centers needed.',
+                'High-Stable': 'Severe impact expected. Large-scale displacement likely. Full emergency response required.',
+                'High-Unstable': 'Critical situation. Mass displacement expected. International aid may be necessary.'
+            };
+
+            const key = `${weatherSeverity}-${economicCondition}`;
+            const result = scenarios[key] || 'Scenario analysis in progress...';
+
+            document.getElementById('scenarioText').textContent = result;
+            document.getElementById('scenarioResult').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

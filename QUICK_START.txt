@@ -1,0 +1,48 @@
+═══════════════════════════════════════════════════════════════
+  DISASTERSAFE - QUICK START GUIDE
+═══════════════════════════════════════════════════════════════
+
+EASIEST WAY (No Installation):
+────────────────────────────────
+1. Double-click "standalone.html"
+2. It opens in your browser - DONE!
+
+
+FOR LOCALHOST SERVER (React Version):
+─────────────────────────────────────
+
+STEP 1: Install Node.js
+   → Go to: https://nodejs.org/
+   → Download "LTS" version
+   → Install it
+   → RESTART your computer (or at least close all terminals)
+
+STEP 2: Run the Server
+   Option A: Double-click "start-server.bat"
+   Option B: Open PowerShell here and type:
+             npm install
+             npm run dev
+
+STEP 3: Open Browser
+   → Go to: http://localhost:5173
+
+
+TROUBLESHOOTING:
+────────────────
+❌ "npm is not recognized"
+   → Node.js not installed or PATH not updated
+   → Install Node.js and RESTART computer
+
+❌ "Port already in use"
+   → Another app is using port 5173
+   → Close other apps or use: npm run dev -- --port 3000
+
+❌ "Cannot find module"
+   → Run: npm install (again)
+
+
+NEED HELP?
+──────────
+Check HOW_TO_RUN.md for detailed instructions
+
+═══════════════════════════════════════════════════════════════
